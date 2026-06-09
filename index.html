@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffeef6" />
+    <title>AD钙奶可爱补给大作战</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app" aria-live="polite">
+      <button id="soundToggle" class="sound-toggle" type="button" aria-label="切换声音">♪</button>
+
+      <section id="homeScreen" class="screen screen-home is-active">
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="home-top">
+          <img class="home-title-art" src="./title_kawaii_supply.png" alt="可爱补给大作战" />
+        </div>
+        <div class="home-stage">
+          <img class="hero-product" src="./product_big_green.png" alt="AD钙奶" />
+          <img class="hero-player" src="./player_happy.png" alt="可爱的AD钙奶角色" />
+        </div>
+        <div class="home-bottom">
+          <button id="startStoryBtn" class="image-button button-primary" type="button" aria-label="开始挑战">
+            <img src="./button_start.png" alt="" />
+          </button>
+        </div>
+      </section>
+
+      <section id="storyScreen" class="screen screen-story">
+        <div class="comic-track" id="comicTrack">
+          <article class="comic-panel story-page story-page-1 is-current is-revealed" data-panel="0">
+            <img class="story-full" src="./story_full_1.png" alt="疲惫的年轻人趴在桌前" />
+            <img class="story-copy copy-1" src="./story_text_1.png" alt="长大以后，好像少了点酸酸甜甜。" />
+          </article>
+          <article class="comic-panel story-page story-page-2" data-panel="1">
+            <img class="story-full" src="./story_full_2.png" alt="AD钙奶出现在桌前" />
+            <img class="story-copy copy-2" src="./story_text_2.png" alt="咦？熟悉的可爱补给出现了！" />
+          </article>
+          <article class="comic-panel story-page story-page-3" data-panel="2">
+            <img class="story-full" src="./story_full_3.png" alt="小时候和朋友分享AD钙奶" />
+            <img class="story-copy copy-3" src="./story_text_3.png" alt="它陪我酸酸甜甜，也懂我可可爱爱。" />
+          </article>
+          <article class="comic-panel story-page story-page-4" data-panel="3">
+            <img class="story-full" src="./story_full_4.png" alt="AD钙奶和快乐补给准备开始游戏" />
+            <img class="story-copy copy-4" src="./story_text_4.png" alt="童心电量不足！快接住快乐补给。" />
+          </article>
+        </div>
+        <div class="story-controls" hidden>
+          <button id="prevStoryBtn" class="round-btn" type="button" aria-label="上一格">‹</button>
+          <div class="dots" id="storyDots" aria-label="漫画进度"></div>
+          <button id="nextStoryBtn" class="image-button mini-button" type="button" aria-label="下一格">
+            <img src="./button_empty_long.png" alt="" />
+          </button>
+        </div>
+      </section>
+
+      <section id="rulesScreen" class="screen screen-rules">
+        <div class="rules-copy">
+          <p class="kicker">游戏规则</p>
+          <h2>30秒补满童心</h2>
+          <p>接住AD钙奶和营养奖励，躲开压力道具。可爱值达到30分就成功，童心值掉光就失败。</p>
+        </div>
+        <div class="rule-grid">
+          <div class="rule-column good">
+            <h3>可以接</h3>
+            <div class="rule-items">
+              <img src="./product_green.png" alt="AD钙奶" />
+              <img src="./good_sun.png" alt="维生素D" />
+              <img src="./good_calcium.png" alt="钙元素" />
+              <img src="./good_heart_star.png" alt="童心值" />
+            </div>
+            <p>加分、加童心</p>
+          </div>
+          <div class="rule-column bad">
+            <h3>不要接</h3>
+            <div class="rule-items">
+              <img src="./bad_emo_soft.png" alt="emo气泡" />
+              <img src="./bad_homework_stack.png" alt="作业压力" />
+              <img src="./bad_cloud_battery.png" alt="低电量乌云" />
+              <img src="./bad_low_battery.png" alt="低电量电池" />
+            </div>
+            <p>扣童心、会失败</p>
+          </div>
+        </div>
+        <button id="beginGameBtn" class="image-button button-primary" type="button" aria-label="开始游戏">
+          <img src="./button_start.png" alt="" />
+        </button>
+      </section>
+
+      <section id="gameScreen" class="screen screen-game">
+        <div class="hud">
+          <div class="hud-pill"><span>时间</span><strong id="timeText">30</strong></div>
+          <div class="hud-pill"><span>可爱值</span><strong id="scoreText">0</strong></div>
+          <div class="hud-pill"><span>童心</span><strong id="heartText">♥♥♥♥♥</strong></div>
+        </div>
+        <div id="gameArea" class="game-area">
+          <div class="campus-lines"></div>
+          <div id="comboText" class="combo-text"></div>
+          <img id="player" class="player" src="./player_normal.png" alt="AD钙奶角色" draggable="false" />
+        </div>
+        <div class="game-tip">左右拖动瓶子角色，接住快乐补给</div>
+      </section>
+
+      <section id="resultScreen" class="screen screen-result">
+        <div class="result-card" id="resultCard">
+          <p class="kicker" id="resultKicker">挑战结果</p>
+          <h2 id="resultTitle">童心补给成功！</h2>
+          <img id="resultPlayer" class="result-player" src="./player_happy.png" alt="" />
+          <p id="resultText" class="result-text">你是今日天选AD人。</p>
+          <div class="result-stats">
+            <span>可爱值 <strong id="finalScore">0</strong></span>
+            <span>专属口味 <strong id="flavorText">原味</strong></span>
+          </div>
+          <div id="certificate" class="certificate">
+            <span>天选AD人认证</span>
+            <strong id="certNo">AD-30-000</strong>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button id="retryBtn" class="image-button mini-button" type="button" aria-label="再来一次">
+            <img src="./button_retry.png" alt="" />
+          </button>
+          <button id="certBtn" class="image-button mini-button" type="button" aria-label="生成认证">
+            <img src="./button_cert.png" alt="" />
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
